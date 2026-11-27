@@ -1,0 +1,10 @@
+{
+  "name": "TASKFORCE AUDIO",
+  "short_name": "TASKFORCE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "description": "Leitor de música local com estética tática minimalista.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

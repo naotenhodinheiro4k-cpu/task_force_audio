@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="Leitor de música local com estética tática e minimalista.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>TASKFORCE AUDIO</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">TF</span><span class="brand-name">TASKFORCE<span class="red"> / </span>AUDIO</span></div>
+      <span class="status"><i></i> LOCAL SYSTEM</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">MW / AUDIO SYSTEM <span>—</span> 01</div>
+      <h1>LOCAL<br><em>LIBRARY</em></h1>
+      <p class="subtitle">A TUA MÚSICA. O TEU EQUIPAMENTO.</p>
+      <div class="hero-rule"><span></span></div>
+    </section>
+
+    <section class="player-panel" aria-label="Leitor de música">
+      <div class="panel-head"><span>NOW PLAYING</span><span class="live-dot">● READY</span></div>
+      <div class="track-main">
+        <div class="cover" id="cover"><span>TF</span><small>NO SIGNAL</small></div>
+        <div class="track-info">
+          <div class="track-title" id="trackTitle">Nenhuma faixa selecionada</div>
+          <div class="track-artist" id="trackArtist">Adiciona música à biblioteca</div>
+          <div class="track-index" id="trackIndex">TRACK 00 / 00</div>
+        </div>
+      </div>
+      <div class="seek-row">
+        <span id="currentTime">00:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posição da música">
+        <span id="duration">00:00</span>
+      </div>
+      <div class="controls">
+        <button class="control secondary" id="shuffle" aria-label="Aleatório" title="Aleatório">⤨</button>
+        <button class="control secondary" id="prev" aria-label="Anterior" title="Anterior">|◀</button>
+        <button class="control play" id="play" aria-label="Reproduzir">▶</button>
+        <button class="control secondary" id="next" aria-label="Seguinte" title="Seguinte">▶|</button>
+        <button class="control secondary" id="repeat" aria-label="Repetir" title="Repetir">↻</button>
+      </div>
+      <div class="volume-row"><span>VOL</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"><span id="volumeValue">80%</span></div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <section class="library">
+      <div class="section-heading">
+        <div><div class="eyebrow">DATABASE / 02</div><h2>TRACKS <span id="trackCount">00</span></h2></div>
+        <label class="add-button" for="fileInput">＋ ADICIONAR</label>
+        <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden>
+      </div>
+      <div class="library-tools">
+        <input id="search" type="search" placeholder="Pesquisar faixa ou artista..." aria-label="Pesquisar">
+        <button id="clear" class="text-button">LIMPAR LISTA</button>
+      </div>
+      <div id="empty" class="empty-state">
+        <div class="empty-symbol">＋</div>
+        <strong>BIBLIOTECA VAZIA</strong>
+        <p>Seleciona ficheiros de áudio guardados no teu telemóvel para começar.</p>
+        <label class="outline-button" for="fileInput">SELECIONAR MÚSICAS</label>
+        <small>Os ficheiros não são enviados para nenhum servidor.</small>
+      </div>
+      <div id="trackList" class="track-list"></div>
+    </section>
+
+    <footer><span>TASKFORCE AUDIO <b>v1.0</b></span><span>PERSONAL AUDIO SYSTEM</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
